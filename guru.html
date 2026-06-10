@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redirect Page</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 100px;
+    }
+
+    button {
+        padding: 12px 24px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<h1>Redirecting to Instagram</h1>
+<p>You will be redirected in <span id="countdown">5</span> seconds.</p>
+
+<button onclick="goToInstagram()">Go Now</button>
+
+<script>
+    let seconds = 5;
+
+    const timer = setInterval(() => {
+        seconds--;
+        document.getElementById("countdown").textContent = seconds;
+
+        if (seconds <= 0) {
+            clearInterval(timer);
+            window.location.href = "https://www.instagram.com/";
+        }
+    }, 1000);
+
+    function goToInstagram() {
+        window.location.href = "https://www.instagram.com/";
+    }
+</script>
+
+</body>
+</html>
